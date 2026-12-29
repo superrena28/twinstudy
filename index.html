@@ -1,151 +1,43 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TwinStudy 双子星学习中心</title>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5965dc"><title>TwinStudy</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-  background:#f3f6fc;
-  color:#26334a;
-}
-header{
-  background:linear-gradient(135deg,#4267e8,#7458d8);
-  color:white;
-  padding:28px 20px;
-  border-radius:0 0 25px 25px;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:10px 0 0;opacity:.9}
-main{padding:18px;max-width:700px;margin:auto}
-.card{
-  background:white;
-  padding:20px;
-  border-radius:18px;
-  margin-bottom:16px;
-  box-shadow:0 4px 15px #243b6010;
-}
-h2{font-size:19px;margin:0 0 15px}
-.students{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.student{
-  padding:18px 10px;
-  border-radius:15px;
-  text-align:center;
-  background:#edf2ff;
-  cursor:pointer;
-}
-.student:nth-child(2){background:#f5edff}
-.student strong{display:block;font-size:18px;margin-bottom:8px}
-.subjects{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.subject{
-  padding:17px 12px;
-  border-radius:14px;
-  background:#f1f5ff;
-  text-align:center;
-  font-size:17px;
-  cursor:pointer;
-}
-button{
-  border:0;
-  background:#4969e8;
-  color:white;
-  border-radius:10px;
-  padding:12px 18px;
-  font-size:15px;
-  cursor:pointer;
-}
-.item{
-  padding:13px 0;
-  border-bottom:1px solid #eee;
-}
-footer{text-align:center;color:#8992a3;font-size:12px;padding:20px}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>⭐ TwinStudy</h1>
-  <p>双子星家庭学习中心 · 每天进步一点点</p>
-</header>
-
-<main>
-
-<div class="card">
-  <h2>👨‍👩‍👧‍👦 家庭学习空间</h2>
-  <div class="students">
-    <div class="student" onclick="enter('学生一号')">
-      <strong>🌟 学生一号</strong>
-      <span>进入我的学习空间</span>
-    </div>
-    <div class="student" onclick="enter('学生二号')">
-      <strong>🌈 学生二号</strong>
-      <span>进入我的学习空间</span>
-    </div>
-  </div>
-  <p id="welcome">请选择一个学生进入学习空间。</p>
-</div>
-
-<div class="card">
-  <h2>📚 四大学科</h2>
-  <div class="subjects">
-    <div class="subject" onclick="openSubject('语文')">📖 语文</div>
-    <div class="subject" onclick="openSubject('数学')">🔢 数学</div>
-    <div class="subject" onclick="openSubject('英语')">🔤 英语</div>
-    <div class="subject" onclick="openSubject('科学')">🔬 科学</div>
-  </div>
-</div>
-
-<div class="card">
-  <h2>📝 我的学习工具</h2>
-  <div class="item">📅 每日学习任务</div>
-  <div class="item">❌ 我的错题本</div>
-  <div class="item">📚 阅读打卡</div>
-  <div class="item">📊 学习成长报告</div>
-</div>
-
-<div class="card">
-  <h2>👨‍👩‍👧 家长管理中心</h2>
-  <p>查看两个孩子的学习进度、错题情况和学习报告。</p>
-  <button onclick="alert('家长管理中心正在建设中！')">
-    进入家长中心
-  </button>
-</div>
-
-</main>
-
-<footer>
-TwinStudy · 双子星家庭学习中心
-</footer>
-
+*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#26334c;font:16px -apple-system,BlinkMacSystemFont,sans-serif}header{background:linear-gradient(120deg,#5068df,#7654cf);color:white;padding:28px 20px;border-radius:0 0 28px 28px}h1{margin:0 0 8px;font-size:29px}main{max-width:850px;margin:18px auto;padding:0 14px 35px}.card{background:white;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #26345b0b}h2{font-size:21px;margin:0 0 16px}.muted{color:#71809a}.students,.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{font:inherit;border:0;border-radius:15px;padding:15px;background:#eef1ff;color:#26334c;font-weight:600;cursor:pointer}.student{min-height:105px;font-size:18px}.student small{display:block;font-weight:400;margin-top:8px}.subject{min-height:78px;font-size:18px}.primary{background:#5965dc;color:white}.light{background:#f0f2fa}.list button{display:block;width:100%;text-align:left;background:white;border-bottom:1px solid #e8ebf4;border-radius:0;font-weight:500}.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{background:#edf0ff;color:#4c5bd0;border-radius:20px;padding:5px 10px;font-size:13px}.panel{background:#f7f8fd;border-radius:14px;padding:14px;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:14px;padding:10px}input,select{width:100%;font:inherit;padding:12px;border:1px solid #dce1ee;border-radius:12px;margin:7px 0 12px}label{font-weight:600;font-size:14px}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat div{text-align:center;background:#f4f6ff;padding:12px;border-radius:12px}.stat strong{display:block;color:#5965dc;font-size:22px}.back{margin-bottom:10px}footer{text-align:center;color:#71809a;font-size:13px;padding:12px}@media(min-width:650px){.subjects{grid-template-columns:repeat(4,1fr)}.card{padding:24px}}
+</style></head><body>
+<header><h1>⭐ TwinStudy</h1><p>双子星家庭学习中心 · 每天进步一点点</p></header><main>
+<section id="home">
+<div class="card"><h2>👨‍👩‍👧‍👦 家庭学习空间</h2><div class="students"><button class="student" onclick="choose('学生一号')">🌟 学生一号<small>进入我的学习空间</small></button><button class="student" onclick="choose('学生二号')">🌈 学生二号<small>进入我的学习空间</small></button></div><p id="welcome" class="muted">请选择一个学生进入学习空间。两位学生的记录分别保存。</p></div>
+<div class="card"><h2>📚 四大学科</h2><div class="subjects"><button class="subject" onclick="subject('语文')">📖 语文</button><button class="subject" onclick="subject('数学')">🔢 数学</button><button class="subject" onclick="subject('英语')">🔤 英语</button><button class="subject" onclick="subject('科学')">🔬 科学</button></div><p id="hint" class="muted">先选择学生，再进入学科。</p></div>
+<div class="card"><h2>📝 我的学习工具</h2><div class="list"><button onclick="tool('每日学习任务')">📅 每日学习任务　›</button><button onclick="tool('我的错题本')">❌ 我的错题本　›</button><button onclick="tool('阅读打卡')">📚 阅读打卡　›</button><button onclick="tool('学习成长报告')">📊 学习成长报告　›</button></div></div>
+<div class="card"><h2>👪 家长管理</h2><p class="muted">查看两个孩子各自的学习情况。</p><button class="primary" style="width:100%" onclick="parentPage()">进入家长中心</button></div>
+</section><section id="detail" class="hidden"><button class="back light" onclick="home()">← 返回首页</button><div class="card"><div class="row"><h2 id="title"></h2><span id="tag" class="pill"></span></div><div id="body"></div></div></section></main><footer>TwinStudy 原型版 · 数据保存在当前设备浏览器中</footer>
 <script>
-let currentStudent = '';
-
-function enter(name){
-  currentStudent = name;
-  document.getElementById('welcome').innerText =
-    '欢迎你，' + name + '！今天也要加油哦！';
-}
-
-function openSubject(name){
-  if(!currentStudent){
-    alert('请先选择学生身份！');
-    return;
-  }
-  alert(currentStudent + '，欢迎进入' + name + '学习空间！');
-}
-</script>
-
-</body>
-</html>
-     
+const curriculum={
+'语文':['第一单元：桂花雨、落花生、珍珠鸟','第二单元：搭石、将相和、什么比猎豹的速度更快、“诺曼底号”遇难记','第三单元：猎人海力布、牛郎织女','第四单元：古诗三首、少年中国说（节选）、圆明园的毁灭','第五单元：太阳、金字塔','第六单元：慈母情深、父爱之舟','第七单元：古诗三首、四季之美、鸟的天堂','第八单元：古人谈读书、忆读书、走遍天下书为侣'],
+'数学':['观察简单组合体','小数乘法','小数除法','图形的运动','用字母表示数和数量关系','多边形的面积','可能性','复习与关联'],
+'英语':['Unit 1 Different friends','Unit 2 My feelings','Unit 3 Work and play','Unit 4 Healthy habits','Unit 5 Food we eat','Unit 6 Nature and us','Revision：New Year’s party'],
+'科学':['第一单元 微小世界','第二单元 工具与技术','第三单元 运动和力','第四单元 地球表面的变化']};
+let student=localStorage.getItem('ts_student')||'';
+function store(){try{return JSON.parse(localStorage.getItem('ts_'+student))||{tasks:[],wrong:[],reads:[]}}catch(e){return{tasks:[],wrong:[],reads:[]}}}
+function save(d){localStorage.setItem('ts_'+student,JSON.stringify(d))}
+function choose(n){student=n;localStorage.setItem('ts_student',n);welcome.textContent='欢迎你，'+n+'！今天也要加油！';hint.textContent='当前学生：'+n+'。请选择一门学科。';}
+function show(t,b){homeSection.classList.add('hidden');detail.classList.remove('hidden');title.textContent=t;tag.textContent=student||'家长';body.innerHTML=b;window.scrollTo(0,0)}
+const homeSection=document.getElementById('home'),detail=document.getElementById('detail'),title=document.getElementById('title'),tag=document.getElementById('tag'),body=document.getElementById('body'),welcome=document.getElementById('welcome'),hint=document.getElementById('hint');
+function home(){detail.classList.add('hidden');homeSection.classList.remove('hidden');window.scrollTo(0,0)}
+function need(){if(!student){alert('请先选择学生一号或学生二号。');return false}return true}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function subject(s){if(!need())return;show(s+'学习空间','<p class="muted">'+student+'的个人学习空间。选择单元开始学习。</p>'+curriculum[s].map(u=>'<div class="panel"><b>'+u+'</b><p class="muted">可逐步添加知识点、例题与练习。</p><div class="actions"><button onclick="alert(\'知识点内容正在整理中\')">知识点</button><button onclick="alert(\'练习题正在准备中\')">基础练习</button><button onclick="addWrong(\''+esc(u).replace(/'/g,'')+'\')">记一道错题</button></div></div>').join(''))}
+function tool(t){if(!need())return;let d=store();if(t==='每日学习任务'){show(t,'<p>为'+student+'添加今日任务：</p><input id="newTask" placeholder="例如：完成数学小数乘法练习"><button class="primary" onclick="addTask()">添加任务</button><div id="taskList">'+tasks(d)+'</div>')}
+else if(t==='我的错题本'){show(t,'<div id="wrongList">'+wrongs(d)+'</div><input id="newWrong" placeholder="输入错题或薄弱知识点"><button class="primary" onclick="manualWrong()">保存错题</button>')}
+else if(t==='阅读打卡'){show(t,'<label>书名或阅读内容</label><input id="readTitle" placeholder="今天读了什么？"><label>阅读语言</label><select id="readLang"><option>中文</option><option>英文</option></select><label>阅读分钟数</label><input id="minutes" type="number" value="15" min="1"><button class="primary" onclick="addRead()">完成打卡</button><div id="readList">'+reads(d)+'</div>')}
+else{let done=d.tasks.filter(x=>x.done).length;show(t,'<div class="stat"><div><strong>'+done+'</strong>已完成任务</div><div><strong>'+d.wrong.length+'</strong>错题记录</div><div><strong>'+d.reads.length+'</strong>阅读打卡</div></div>')}}
+function tasks(d){return '<h3>任务列表</h3>'+(d.tasks.length?d.tasks.map((x,i)=>'<div class="panel"><label><input style="width:auto" type="checkbox" '+(x.done?'checked':'')+' onchange="toggleTask('+i+',this.checked)"> '+esc(x.text)+'</label></div>').join(''):'<p class="muted">还没有任务。</p>')}
+function addTask(){let v=newTask.value.trim();if(!v)return;let d=store();d.tasks.push({text:v,done:false});save(d);taskList.innerHTML=tasks(d);newTask.value=''}
+function toggleTask(i,v){let d=store();d.tasks[i].done=v;save(d);taskList.innerHTML=tasks(d)}
+function wrongs(d){return d.wrong.length?d.wrong.map(x=>'<div class="panel">'+esc(x)+'</div>').join(''):'<p class="muted">还没有错题。</p>'}
+function addWrong(v){let d=store();d.wrong.push(v);save(d);alert('已保存到'+student+'的错题本。')}
+function manualWrong(){let v=newWrong.value.trim();if(v){addWrong(v);wrongList.innerHTML=wrongs(store());newWrong.value=''}}
+function reads(d){return '<h3>打卡记录</h3>'+(d.reads.length?d.reads.map(x=>'<div class="panel">'+esc(x.date)+' · '+esc(x.lang)+' · '+esc(x.title)+' · '+x.mins+'分钟</div>').join(''):'<p class="muted">还没有阅读记录。</p>')}
+function addRead(){let v=readTitle.value.trim();if(!v)return;let d=store();d.reads.unshift({title:v,lang:readLang.value,mins:Math.max(1,Number(minutes.value)||1),date:new Date().toLocaleDateString()});save(d);readList.innerHTML=reads(d);readTitle.value=''}
+function parentPage(){let old=student;let out=['学生一号','学生二号'].map(n=>{student=n;let d=store();return '<div class="panel"><b>'+n+'</b><p>任务完成 '+d.tasks.filter(x=>x.done).length+'/'+d.tasks.length+' · 错题 '+d.wrong.length+' · 阅读打卡 '+d.reads.length+'次</p></div>'}).join('');student=old;show('家长中心',out+'<p class="muted">当前为本地演示版，数据保存在这台设备的浏览器中，尚未接入云端同步。</p>')}
+if(student)choose(student);
+</script></body></html>
