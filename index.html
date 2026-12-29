@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TwinStudy 双子星学习中心</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  background:#f3f6fc;
+  color:#26334a;
+}
+header{
+  background:linear-gradient(135deg,#4267e8,#7458d8);
+  color:white;
+  padding:28px 20px;
+  border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:10px 0 0;opacity:.9}
+main{padding:18px;max-width:700px;margin:auto}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  margin-bottom:16px;
+  box-shadow:0 4px 15px #243b6010;
+}
+h2{font-size:19px;margin:0 0 15px}
+.students{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.student{
+  padding:18px 10px;
+  border-radius:15px;
+  text-align:center;
+  background:#edf2ff;
+  cursor:pointer;
+}
+.student:nth-child(2){background:#f5edff}
+.student strong{display:block;font-size:18px;margin-bottom:8px}
+.subjects{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.subject{
+  padding:17px 12px;
+  border-radius:14px;
+  background:#f1f5ff;
+  text-align:center;
+  font-size:17px;
+  cursor:pointer;
+}
+button{
+  border:0;
+  background:#4969e8;
+  color:white;
+  border-radius:10px;
+  padding:12px 18px;
+  font-size:15px;
+  cursor:pointer;
+}
+.item{
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+}
+footer{text-align:center;color:#8992a3;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⭐ TwinStudy</h1>
+  <p>双子星家庭学习中心 · 每天进步一点点</p>
+</header>
+
+<main>
+
+<div class="card">
+  <h2>👨‍👩‍👧‍👦 家庭学习空间</h2>
+  <div class="students">
+    <div class="student" onclick="enter('学生一号')">
+      <strong>🌟 学生一号</strong>
+      <span>进入我的学习空间</span>
+    </div>
+    <div class="student" onclick="enter('学生二号')">
+      <strong>🌈 学生二号</strong>
+      <span>进入我的学习空间</span>
+    </div>
+  </div>
+  <p id="welcome">请选择一个学生进入学习空间。</p>
+</div>
+
+<div class="card">
+  <h2>📚 四大学科</h2>
+  <div class="subjects">
+    <div class="subject" onclick="openSubject('语文')">📖 语文</div>
+    <div class="subject" onclick="openSubject('数学')">🔢 数学</div>
+    <div class="subject" onclick="openSubject('英语')">🔤 英语</div>
+    <div class="subject" onclick="openSubject('科学')">🔬 科学</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📝 我的学习工具</h2>
+  <div class="item">📅 每日学习任务</div>
+  <div class="item">❌ 我的错题本</div>
+  <div class="item">📚 阅读打卡</div>
+  <div class="item">📊 学习成长报告</div>
+</div>
+
+<div class="card">
+  <h2>👨‍👩‍👧 家长管理中心</h2>
+  <p>查看两个孩子的学习进度、错题情况和学习报告。</p>
+  <button onclick="alert('家长管理中心正在建设中！')">
+    进入家长中心
+  </button>
+</div>
+
+</main>
+
+<footer>
+TwinStudy · 双子星家庭学习中心
+</footer>
+
+<script>
+let currentStudent = '';
+
+function enter(name){
+  currentStudent = name;
+  document.getElementById('welcome').innerText =
+    '欢迎你，' + name + '！今天也要加油哦！';
+}
+
+function openSubject(name){
+  if(!currentStudent){
+    alert('请先选择学生身份！');
+    return;
+  }
+  alert(currentStudent + '，欢迎进入' + name + '学习空间！');
+}
+</script>
+
+</body>
+</html>
+     
